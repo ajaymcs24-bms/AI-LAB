@@ -1,0 +1,52 @@
+def dls(state, goal, depth, path, visited):
+    if state == goal:
+        return path + [state]
+
+    if depth == 0:
+        return None
+
+    visited.add(tuple(state))
+    i = state.index(0)
+    r, c = divmod(i, 3)
+
+    for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:
+        nr, nc = r+dr, c+dc
+
+        if 0 <= nr < 3 and 0 <= nc < 3:
+            j = nr*3 + nc
+            new = state.copy()
+            new[i], new[j] = new[j], new[i]
+
+            if tuple(new) not in visited:
+                ans = dls(new, goal, depth-1,
+                          path+[state], visited)
+                if ans:
+                    return ans
+
+    visited.remove(tuple(state))
+    return None
+
+
+def iddfs(start, goal):
+    for depth in range(50):
+        ans = dls(start, goal, depth, [], set())
+        if ans:
+            return ans
+    return None
+
+
+start = list(map(int, input("Enter initial state: ").split()))
+goal = list(map(int, input("Enter goal state: ").split()))
+
+result = iddfs(start, goal)
+
+if result:
+    print("Solution Found!")
+    for s in result:
+        print(s[:3])
+        print(s[3:6])
+        print(s[6:])
+        print()
+    print("Total Moves:", len(result)-1)
+else:
+    print("No solution found")
