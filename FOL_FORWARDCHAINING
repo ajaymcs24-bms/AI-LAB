@@ -1,0 +1,34 @@
+
+def forward_chaining(facts, rules, goal):
+    while True:
+        new_fact = False
+
+        for conditions, conclusion in rules:
+            if all(c in facts for c in conditions):
+                if conclusion not in facts:
+                    facts.add(conclusion)
+                    print("New Fact Added:", conclusion)
+                    new_fact = True
+
+                if goal in facts:
+                    return True
+
+        if not new_fact:
+            return False
+
+
+facts = {"A", "B"}
+
+rules = [
+    (["A", "B"], "C"),
+    (["C"], "D")
+]
+
+goal = "D"
+
+print("Initial Facts:", sorted(facts))
+
+if forward_chaining(facts, rules, goal):
+    print("Goal", goal, "Achieved Successfully!")
+else:
+    print("Goal Not Achieved!")
