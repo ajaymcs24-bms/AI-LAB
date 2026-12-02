@@ -1,0 +1,25 @@
+a = list(map(int, input("Enter 9 values: ").split()))
+
+def alpha_beta():
+    alpha = float('-inf')
+
+    for i in range(0, 9, 3):
+        beta = float('inf')
+        v = float('inf')
+
+        for j in range(i, i+3):
+            v = min(v, a[j])
+            beta = min(beta, v)
+
+            print("Visited:", a[j],
+                  "Alpha:", alpha, "Beta:", beta)
+
+            if beta <= alpha:
+                print("Pruned!")
+                break
+
+        alpha = max(alpha, v)
+
+    return alpha
+
+print("Optimal") 
